@@ -73,7 +73,7 @@ for (const dir of repos) {
 }
 
 dead.sort((a, b) => (a.last?.date ?? 0) - (b.last?.date ?? 0))
-const width = Math.max(...dead.map(r => r.name.length))
+const width = Math.min(30, Math.max(...dead.map(r => r.name.length)))
 let atRisk = 0
 let rotting = 0
 for (const r of dead) {

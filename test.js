@@ -73,6 +73,17 @@ test('counts unpushed commits', () => {
   assert.doesNotMatch(stdout, /no remote/)
 })
 
+test('long names do not push everyone else to the right', () => {
+  const root = mkdtempSync(join(tmpdir(), 'graveyard-'))
+  repo(join(root, 'a'.repeat(50))).commit('init', old)
+  repo(join(root, 'short')).commit('init', old)
+
+  const { stdout } = run(root)
+  const line = stdout.split('\n').find(l => l.includes('short'))
+  assert.ok(line.indexOf('†') <= 45, line)
+  assert.match(stdout, new RegExp(`${'a'.repeat(50)}  †`))
+})
+
 test('blames the robot when a bot made the last commit', () => {
   const r = { name: 'x', commits: 9, dirty: 0, last: { date: 0, hour: 12, author: 'me', subject: 'wip', body: 'Co-authored-by: Some Agent <noreply@example.com>' } }
   assert.ok(causes.robot.includes(causeOfDeath(r)))
