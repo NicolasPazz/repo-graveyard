@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { causeOfDeath } from './graveyard.js'
+import { causeOfDeath, ownershipHint } from './graveyard.js'
 
 const causes = JSON.parse(readFileSync(new URL('./causes.json', import.meta.url), 'utf8'))
 const cli = fileURLToPath(new URL('./cli.js', import.meta.url))
@@ -92,6 +92,12 @@ test('blames the robot when a bot made the last commit', () => {
 test('quotes lazy commit messages', () => {
   const r = { name: 'x', commits: 9, dirty: 0, last: { date: 0, hour: 12, author: 'me', subject: 'asdf', body: '' } }
   assert.equal(causeOfDeath(r), 'last words: "asdf"')
+})
+
+test('tells you how to fix dubious ownership', () => {
+  const msg = "fatal: detected dubious ownership in repository at 'C:/code/app'"
+  assert.equal(ownershipHint(msg, 'C:\\code\\app'), 'fix: git config --global --add safe.directory C:/code/app')
+  assert.equal(ownershipHint('fatal: not a git repository', '/code/app'), null)
 })
 
 test('rejects bad input', () => {

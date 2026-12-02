@@ -90,6 +90,10 @@ export function risks(r) {
   return out
 }
 
+// git refuses repos owned by another user (folders made from WSL, for example)
+export const ownershipHint = (msg, dir) =>
+  /dubious ownership/i.test(msg) ? `fix: git config --global --add safe.directory ${dir.replaceAll('\\', '/')}` : null
+
 // [bot] authors, aider's "(aider)" suffix, and agents that sign with a noreply co-author trailer
 const isBot = ({ author, body }) =>
   /\[bot\]|\(aider\)/i.test(author) || /^co-authored-by:.*<(noreply|cursoragent)@/im.test(body)

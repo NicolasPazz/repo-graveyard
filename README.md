@@ -24,6 +24,8 @@ npx repo-graveyard [folder] [--days N]
 
 It only reads. Nothing gets deleted, committed or pushed. You need Node 18+ and git.
 
+If git refuses a repo with "dubious ownership" (common on Windows with folders made from WSL or another user), it prints the `safe.directory` command that fixes it.
+
 ## How it decides
 
 A repo is dead when its newest commit, on any local or remote branch, is older than `--days`. A repo with no commits was dead on arrival.

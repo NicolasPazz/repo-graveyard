@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, statSync } from 'node:fs'
 import { basename, join, relative, resolve } from 'node:path'
-import { causeOfDeath, findRepos, heavy, inspect, isDead, plural, risks } from './graveyard.js'
+import { causeOfDeath, findRepos, heavy, inspect, isDead, ownershipHint, plural, risks } from './graveyard.js'
 
 const HELP = `Usage: repo-graveyard [folder] [--days N]
 
@@ -61,6 +61,7 @@ if (!repos.length) {
 const now = Date.now()
 const dead = []
 const unreadable = []
+let hint = null
 for (const dir of repos) {
   try {
     const r = inspect(dir)
@@ -69,6 +70,7 @@ for (const dir of repos) {
   } catch (e) {
     if (!e.git) throw e
     unreadable.push(`${name(dir)}: ${e.message}`)
+    hint ??= ownershipHint(e.message, dir)
   }
 }
 
@@ -104,3 +106,4 @@ if (plain.length) {
   console.log(dim(`${plural(plain.length, 'folder')} with no git at all (no history, no backup, no funeral): ${shown}`))
 }
 if (unreadable.length) console.log(yellow(`couldn't read ${plural(unreadable.length, 'repo')}:\n  ${unreadable.join('\n  ')}`))
+if (hint) console.log(dim(hint))
