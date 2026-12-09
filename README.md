@@ -20,6 +20,7 @@ npx repo-graveyard [folder] [--days N]
 |---|---|
 | `folder` | Where your projects live. Defaults to the current folder. Repos one level deeper count too (`dev/courses/final-project`). |
 | `--days N` | Days without commits before a project is declared dead. Default: 90. |
+| `--json` | Prints every repo, dead or alive, as JSON (`name`, `lastCommit`, `dead`, `cause`, `risks`, `heavyBytes`). No colors, no tombstones. |
 | `-h, --help` | Shows the help. |
 
 It only reads. Nothing gets deleted, committed or pushed. You need Node 18+ and git.

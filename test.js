@@ -59,6 +59,26 @@ test('finds the dead and what you would lose', () => {
   assert.match(stdout, /1 folder with no git at all/)
 })
 
+test('--json prints every repo as data', () => {
+  const root = mkdtempSync(join(tmpdir(), 'graveyard-'))
+  repo(join(root, 'zombie')).commit('init', old)
+  repo(join(root, 'fresh')).commit('init')
+
+  const { stdout, status } = run(root, '--json')
+  assert.equal(status, 0)
+  const list = JSON.parse(stdout)
+  assert.equal(list.length, 2)
+  const zombie = list.find(r => r.name === 'zombie')
+  assert.equal(zombie.dead, true)
+  assert.equal(zombie.lastCommit, new Date(old).toISOString())
+  assert.equal(typeof zombie.cause, 'string')
+  assert.deepEqual(zombie.risks, ['no remote, its only commit lives on this disk'])
+  assert.equal(zombie.heavyBytes, 0)
+  const fresh = list.find(r => r.name === 'fresh')
+  assert.equal(fresh.dead, false)
+  assert.equal(fresh.cause, null)
+})
+
 test('counts unpushed commits', () => {
   const root = mkdtempSync(join(tmpdir(), 'graveyard-'))
   execFileSync('git', ['init', '-q', '--bare', join(root, 'remote.git')])
