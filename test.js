@@ -125,3 +125,17 @@ test('rejects bad input', () => {
   assert.equal(run('--nope').status, 1)
   assert.equal(run(join(tmpdir(), 'does-not-exist-123')).status, 1)
 })
+
+test('causes.json has every list, valid regexes and no repeated causes', () => {
+  for (const key of ['stillborn', 'oneCommit', 'robot', 'messages', 'dirty', 'night', 'ancient', 'fallback']) {
+    assert.ok(Array.isArray(causes[key]) && causes[key].length, `${key} is missing or empty`)
+  }
+  for (const m of causes.messages) {
+    assert.doesNotThrow(() => new RegExp(m.match, 'i'), `bad regex: ${m.match}`)
+    assert.ok(Array.isArray(m.causes) && m.causes.length, `no causes for ${m.match}`)
+  }
+  const all = Object.entries(causes).flatMap(([key, list]) => (key === 'messages' ? list.flatMap(m => m.causes) : list))
+  assert.ok(all.every(c => typeof c === 'string' && c.trim()), 'every cause is a non-empty string')
+  const repeated = all.filter((c, i) => all.indexOf(c) !== i)
+  assert.deepEqual(repeated, [], 'repeated causes')
+})
