@@ -1,5 +1,7 @@
 # 🪦 repo-graveyard
 
+[![test](https://github.com/NicolasPazz/repo-graveyard/actions/workflows/test.yml/badge.svg)](https://github.com/NicolasPazz/repo-graveyard/actions/workflows/test.yml)
+
 Every dev folder is a cemetery. This one gives each dead project a tombstone, a cause of death, and a list of the work that dies with it if your disk goes next.
 
 ```
