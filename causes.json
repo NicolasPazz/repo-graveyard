@@ -37,7 +37,7 @@
     },
     {
       "match": "typo",
-      "causes": ["fixed a typo and called it a day. A very long day."]
+      "causes": ["fixed a typo and called it a day. A very long day.", "one typo away from greatness"]
     },
     {
       "match": "dependenc|deps|bump|upgrade|lockfile|npm|yarn|pnpm",
@@ -45,7 +45,7 @@
     },
     {
       "match": "docker|kubernetes|k8s|helm|deploy|pipeline|workflow|\\bci\\b",
-      "causes": ["spent its last days writing YAML", "containerized, never shipped", "died in the pipeline, a few steps from prod"]
+      "causes": ["spent its last days writing YAML", "containerized, never shipped", "died in the pipeline, a few steps from prod", "worked in the container, died outside it"]
     },
     {
       "match": "auth|login|oauth|jwt|password|session",
@@ -53,19 +53,19 @@
     },
     {
       "match": "test",
-      "causes": ["the tests were never green again", "wrote tests, found out the truth"]
+      "causes": ["the tests were never green again", "wrote tests, found out the truth", "100% coverage of a dead project"]
     },
     {
       "match": "css|style|design|ui\\b|tailwind|dark mode|responsive|navbar",
-      "causes": ["died picking a color palette", "centered one div too many"]
+      "causes": ["died picking a color palette", "centered one div too many", "the navbar was perfect. The app never came."]
     },
     {
       "match": "database|\\bdb\\b|migration|schema|prisma|sql",
-      "causes": ["the migration never came back"]
+      "causes": ["the migration never came back", "dropped the wrong table, then the project"]
     },
     {
       "match": "\\bai\\b|llm|gpt|chatbot|prompt|embedding",
-      "causes": ["pivoted to AI, then to the graveyard"]
+      "causes": ["pivoted to AI, then to the graveyard", "the wrapper got wrapped"]
     },
     {
       "match": "^(final|done|finished|v1|release|ship(ped)?)\\b",
@@ -73,11 +73,11 @@
     },
     {
       "match": "merge",
-      "causes": ["merge conflict, no survivors"]
+      "causes": ["merge conflict, no survivors", "merged into the void"]
     },
     {
       "match": "revert",
-      "causes": ["reverted itself out of existence"]
+      "causes": ["reverted itself out of existence", "ctrl+z one time too many"]
     },
     {
       "match": "mvp|prototype|\\bpoc\\b|demo",
@@ -85,17 +85,39 @@
     },
     {
       "match": "todo|later|tomorrow|mañana",
-      "causes": ["\"I'll finish it tomorrow\""]
+      "causes": ["\"I'll finish it tomorrow\"", "TODO: finish this"]
     },
     {
       "match": "^(asdf\\w*|a+|x+|\\.+|stuff|changes|update|updates|cambios|misc|more|minor|ok)$",
       "causes": ["last words: \"{msg}\""]
+    },
+    {
+      "match": "hackathon|hack ?day|game ?jam",
+      "causes": ["the hackathon ended, and so did it", "48 hours of glory, then nothing", "won nothing, kept nothing"]
+    },
+    {
+      "match": "tutorial|course|lesson|exercise|chapter|curso|clase",
+      "causes": ["followed the tutorial until the tutorial ended", "stuck on chapter 4 forever", "the course moved on without it"]
+    },
+    {
+      "match": "\\bclone\\b",
+      "causes": ["the original is doing fine, thanks", "cloned the app, not the users"]
+    },
+    {
+      "match": "\\bfork|upstream",
+      "causes": ["forked, then forgotten", "upstream moved on", "a fork that never left the nest"]
+    },
+    {
+      "match": "renam",
+      "causes": ["renamed one last time, still no users", "found the perfect name, lost the plot"]
     }
   ],
   "dirty": [
     "died with uncommitted changes, like a browser with 80 tabs",
     "left the stove on (uncommitted changes)",
-    "died mid-edit"
+    "died mid-edit",
+    "the changes are still warm",
+    "one Ctrl+S away from a commit"
   ],
   "night": [
     "died at 3am, as side projects do",
@@ -105,7 +127,9 @@
   "ancient": [
     "natural causes",
     "outlived its framework",
-    "its Node version belongs in a museum"
+    "its Node version belongs in a museum",
+    "written back when jQuery was cool",
+    "older than your current laptop"
   ],
   "fallback": [
     "just one more feature",
@@ -117,6 +141,9 @@
     "nobody knows. It just stopped.",
     "the domain expired, and hope went with it",
     "abandoned for a shinier stack",
-    "\"I'll come back to this\""
+    "\"I'll come back to this\"",
+    "found a library that already did it",
+    "the free tier ran out",
+    "life happened"
   ]
 }
